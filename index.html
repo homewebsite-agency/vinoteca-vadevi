@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinoteca Vadevi | Marisquería en Pollença</title>
+<meta name="description" content="Vinoteca Vadevi - Marisquería en Carrer Major, Pollença. Vinos y mariscos frescos del mar. La mejor selección de vinos y mariscos en las Islas Baleares.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060d14;
+  --bg-2: #0a1119;
+  --bg-3: #0d1620;
+  --accent: #2a6fa8;
+  --cream: #f5f1e8;
+  --cream-2: #e8dcc8;
+  --line: rgba(255,255,255,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'DM Serif Display', serif; font-weight: 400; }
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ===================== NAV ===================== */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 5%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+}
+
+#nav.scrolled {
+  background: rgba(6,13,20,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream-2);
+  opacity: 0.8;
+  transition: opacity 0.2s, color 0.2s;
+}
+
+.nav-links a:hover { opacity: 1; color: var(--cream); }
+
+.nav-cta {
+  background: var(--accent);
+  color: var(--cream) !important;
+  opacity: 1 !important;
+  padding: 0.5rem 1.2rem;
+  border-radius: 4px;
+  transition: background 0.2s !important;
+}
+
+.nav-cta:hover { background: #3584c5 !important; }
+
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.nav-burger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--cream);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.nav-mobile {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: rgba(6,13,20,0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 999;
+  padding: 1.5rem 5% 2rem;
+  flex-direction: column;
+  gap: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  font-size: 1.1rem;
+  color: var(--cream-2);
+  font-weight: 500;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ===================== HERO ===================== */
+#hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photoreference=Ab43m-shPCtivtE6uSI1DjJBf_uFjeKUNgFM8GwB55mxQhlL3fVeQwAChvLf33pZCyFEOdsGHZJkXT92eIOaAPWNaBVCxHDkXW3klT3MHIdog3mXgOHZLvuzniBFTvaz0uvRDVebt4SxjfuCeMoeWRepRYwgcbg8dzgFPUwgL63STcrNyoR8vg9v19UJGakmF0AHmeCjdX2y2Aoe7zfzfu4KJYW0QhwoTk8TLMJcxwwU2ZLYeaHbWAS-1VwcYInD23vgDj3KMfwL1jwyqS-CSK4SpKxwT7BO-8ne1VUrad47CRwvDVwx8R2rKTRsKBhV1SFoxhfYNAPUCs9I150wxYJn0z14J0t19C8B_r8pawvm48F-f4jVvQH7v9mHs1706Ev3QEC9tTZFv2Q2qbQ-HJqR9PCg6rsN7Xg_2pdEgvQNQu-vhg0C&key=AIzaSyBgqLtAje-cCxj_n-oFD1vsiNdRpNUfNuM');
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+  transition: transform 8s ease;
+}
+
+#hero.loaded .hero-bg { transform: scale(1); }
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(6,13,20,0.35) 0%,
+    rgba(6,13,20,0.55) 40%,
+    rgba(6,13,20,0.85) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 5%;
+  max-width: 900px;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(42,111,168,0.5);
+  padding: 0.35rem 1rem;
+  border-radius: 30px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-title {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 1.2rem;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.hero-title em { font-style: italic; color: var(--cream-2); }
+
+.hero-tagline {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: rgba(245,241,232,0.75);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--cream);
+  padding: 0.85rem 2rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: background 0.25s, transform 0.2s;
+}
+
+.btn-primary:hover { background: #3584c5; transform: translateY(-2px); }
+
+.btn-outline {
+  border: 1px solid rgba(245,241,232,0.4);
+  color: var(--cream);
+  padding: 0.85rem 2rem;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: border-color 0.25s, transform 0.2s, background 0.25s;
+}
+
+.btn-outline:hover {
+  border-color: var(--cream);
+  background: rgba(245,241,232,0.05);
+  transform: translateY(-2px);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.6;
+  animation: bounce 2s infinite;
+}
+
+.hero-scroll span {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-2);
+}
+
+.scroll-arrow {
+  width: 20px;
+  height: 20px;
+  border-right: 2px solid var(--cream-2);
+  border-bottom: 2px solid var(--cream-2);
+  transform: rotate(45deg);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ===================== SECTION COMMONS ===================== */
+section { padding: 100px 5%; }
+
+.section-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.15;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+
+.section-line {
+  width: 50px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ===================== ABOUT ===================== */
+#about {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-img-wrap {
+  position: relative;
+}
+
+.about-img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 2px;
+  filter: brightness(0.92);
+}
+
+.about-img-deco {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 60%;
+  height: 60%;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+  z-index: -1;
+  opacity: 0.4;
+}
+
+.about-text p {
+  color: rgba(245,241,232,0.72);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.about-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(42,111,168,0.12);
+  border: 1px solid rgba(42,111,168,0.3);
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.badge-stars { color: #f5b800; font-size: 1rem; letter-spacing: 2px; }
+
+.badge-text {
+  font-size: 0.8rem;
+  color: var(--cream-2);
+  font-weight: 500;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.feature-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(42,111,168,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature-text {
+  font-size: 0.85rem;
+  color: rgba(245,241,232,0.65);
+  line-height: 1.5;
+}
+
+.feature-text strong {
+  display: block;
+  color: var(--cream);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.1rem;
+}
+
+/* ===================== MENU ===================== */
+#menu { background: var(--bg); }
+
+.menu-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+
+.menu-header .section-line { margin: 0 auto 1.5rem; }
+
+.menu-categories {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.cat-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: rgba(245,241,232,0.6);
+  padding: 0.45rem 1.2rem;
+  border-radius: 30px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.cat-btn:hover, .cat-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--cream);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.menu-card {
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.8rem;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 0;
+  background: var(--accent);
+  transition: height 0.3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(42,111,168,0.3);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.menu-card:hover::before { height: 100%; }
+
+.menu-cat-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.menu-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.menu-item-name {
+  font-size: 0.95rem;
+  color: var(--cream);
+  font-weight: 500;
+  flex: 1;
+  padding-right: 1rem;
+}
+
+.menu-item-price {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.05rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ===================== GALLERY ===================== */
+#gallery {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.gallery-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.5rem;
+}
+
+.gallery-header .section-line { margin: 0 auto 1.5rem; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 260px);
+  gap: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 4px;
+  position: relative;
+  cursor: pointer;
+}
+
+.gallery-item:first-child {
+  grid-column: 1 / 2;
+  grid-row: 1 / 3;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.4s ease;
+  filter: brightness(0.85);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+  filter: brightness(1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(42,111,168,0.25);
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-overlay span {
+  font-size: 2rem;
+  color: white;
+}
+
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* ===================== TESTIMONIALS ===================== */
+#testimonials { background: var(--bg); }
+
+.testimonials-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem;
+}
+
+.testimonials-header .section-line { margin: 0 auto 1.5rem; }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  background: var(--bg-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2rem;
+  position: relative;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(42,111,168,0.25);
+}
+
+.testimonial-quote {
+  font-size: 3.5rem;
+  font-family: 'DM Serif Display', serif;
+  color: var(--accent);
+  opacity: 0.4;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.testimonial-text {
+  font-size: 0.95rem;
+  color: rgba(245,241,232,0.75);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testimonial-stars {
+  color: #f5b800;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+}
+
+.testimonial-author {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+}
+
+.testimonial-source {
+  font-size: 0.75rem;
+  color: rgba(245,241,232,0.4);
+  margin-top: 0.2rem;
+}
+
+/* ===================== CONTACT ===================== */
+#contact {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.contact-info-block {
+  margin-bottom: 2.5rem;
+}
+
+.contact-info-block h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.1rem;
+  color: var(--cream);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-info-block h3 span {
+  font-size: 1.1rem;
+}
+
+.info-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  color: rgba(245,241,232,0.7);
+  font-size: 0.9rem;
+}
+
+.info-line:last-child { border-bottom: none; }
+
+.info-line .icon { font-size: 1rem; width: 20px; text-align: center; }
+
+.hours-grid {
+  display: grid;
+  gap: 0;
+}
+
+.hour-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.hour-row:last-child { border-bottom: none; }
+
+.hour-day { color: rgba(245,241,232,0.6); }
+.hour-time { color: var(--cream); font-weight: 500; }
+
+.contact-map {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 380px;
+  display: block;
+  filter: grayscale(50%) invert(90%) hue-rotate(180deg);
+}
+
+.contact-cta-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.cta-btn-full {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.25s;
+  text-align: center;
+}
+
+.cta-wa {
+  background: #25d366;
+  color: #fff;
+}
+
+.cta-wa:hover { background: #1fb558; transform: translateY(-2px); }
+
+.cta-maps {
+  background: transparent;
+  border: 1px solid rgba(42,111,168,0.4);
+  color: var(--cream-2);
+}
+
+.cta-maps:hover {
+  background: rgba(42,111,168,0.1);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ===================== FOOTER ===================== */
+#footer {
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  padding: 3rem 5%;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  color: rgba(245,241,232,0.5);
+  line-height: 1.7;
+  margin-top: 0.8rem;
+}
+
+.footer-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  color: var(--cream);
+}
+
+.footer-logo span { color: var(--accent); }
+
+.footer-col h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1rem;
+  color: var(--cream);
+  margin-bottom: 1.2rem;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-links a {
+  font-size: 0.85rem;
+  color: rgba(245,241,232,0.5);
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--cream); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: rgba(245,241,232,0.35);
+}
+
+.footer-made {
+  font-size: 0.78rem;
+  color: rgba(245,241,232,0.35);
+}
+
+.footer-made a {
+  color: var(--accent);
+  transition: color 0.2s;
+}
+
+.footer-made a:hover { color: #3584c5; }
+
+/* ===================== WHATSAPP FLOAT ===================== */
+.wa-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 900;
+  width: 58px;
+  height: 58px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: waPulse 2.5s infinite;
+}
+
+.wa-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 30px rgba(37,211,102,0.6);
+}
+
+.wa-float svg { width: 28px; height: 28px; fill: white; }
+
+@keyframes waPulse {
+  0% { box-shadow: 0 4px 20px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+  70% { box-shadow: 0 4px 20px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0); }
+  100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0); }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .menu-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { gap: 3rem; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-burger { display: flex; }
+
+  section { padding: 70px 5%; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about-img { height: 300px; }
+  .about-img-deco { display: none; }
+  .about-features { grid-template-columns: 1fr; }
+
+  .menu-grid { grid-template-columns: 1fr; }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .gallery-item:first-child { grid-column: 1; grid-row: 1; }
+
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .hero-btns { flex-direction: column; align-items: center; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:first-child { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Vinoteca <span>Vadevi</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">Nosotros</a></li>
+    <li><a href="#menu">Carta</a></li>
+    <li><a href="#gallery">Galería</a></li>
+    <li><a href="#testimonials">Opiniones</a></li>
+    <li><a href="#contact" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="nav-burger" id="navBurger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#about" onclick="closeMenu()">Nosotros</a>
+  <a href="#menu" onclick="closeMenu()">Carta</a>
+  <a href="#gallery" onclick="closeMenu()">Galería</a>
+  <a href="#testimonials" onclick="closeMenu()">Opiniones</a>
+  <a href="#contact" onclick="closeMenu()">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag" id="heroTag">Marisquería · Pollença · Illes Balears</div>
+    <h1 class="hero-title" id="heroTitle">Vinoteca <em>Vadevi</em></h1>
+    <p class="hero-tagline" id="heroTagline">Vinos y mariscos frescos del mar</p>
+    <div class="hero-btns" id="heroBtns">
+      <a href="#menu" class="btn-primary">Descubrir la Carta</a>
+      <a href="#contact" class="btn-outline">Visitarnos</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap reveal-left">
+      <img
+        class="about-img"
+        src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photoreference=Ab43m-shPCtivtE6uSI1DjJBf_uFjeKUNgFM8GwB55mxQhlL3fVeQwAChvLf33pZCyFEOdsGHZJkXT92eIOaAPWNaBVCxHDkXW3klT3MHIdog3mXgOHZLvuzniBFTvaz0uvRDVebt4SxjfuCeMoeWRepRYwgcbg8dzgFPUwgL63STcrNyoR8vg9v19UJGakmF0AHmeCjdX2y2Aoe7zfzfu4KJYW0QhwoTk8TLMJcxwwU2ZLYeaHbWAS-1VwcYInD23vgDj3KMfwL1jwyqS-CSK4SpKxwT7BO-8ne1VUrad47CRwvDVwx8R2rKTRsKBhV1SFoxhfYNAPUCs9I150wxYJn0z14J0t19C8B_r8pawvm48F-f4jVvQH7v9mHs1706Ev3QEC9tTZFv2Q2qbQ-HJqR9PCg6rsN7Xg_2pdEgvQNQu-vhg0C&key=AIzaSyBgqLtAje-cCxj_n-oFD1vsiNdRpNUfNuM"
+        alt="Vinoteca Vadevi interior"
+        loading="lazy"
+      >
+      <div class="about-img-deco"></div>
+    </div>
+    <div class="reveal-right">
+      <span class="section-label">Sobre Nosotros</span>
+      <h2 class="section-title">Donde el vino y el<br><em>mar se encuentran</em></h2>
+      <div class="section-line"></div>
+      <p>Vinoteca Vadevi combina la tradición vitivinícola con la frescura del mar. Seleccionamos cuidadosamente nuestras capturas diarias para ofrecerle lo mejor de la gastronomía marina.</p>
+      <p>Un espacio donde el vino y el marisco encuentran su armonía perfecta, en el corazón de Pollença, Mallorca.</p>
+      <div class="about-badge">
+        <span class="badge-stars">★★★</span>
+        <span class="badge-text">Valoración Google · Vinoteca Vadevi</span>
+      </div>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">🦞</div>
+          <div class="feature-text">
+            <strong>Marisco Fresco</strong>
+            Captura diaria seleccionada
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🍷</div>
+          <div class="feature-text">
+            <strong>Vinos de Selección</strong>
+            Carta cuidadosamente elegida
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📍</div>
+          <div class="feature-text">
+            <strong>Ubicación Única</strong>
+            Carrer Major, Pollença
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🌊</div>
+          <div class="feature-text">
+            <strong>Esencia Balear</strong>
+            Tradición y calidad marina
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <span class="section-label">Nuestra Carta</span>
+    <h2 class="section-title">Lo mejor del mar<br><em>en cada plato</em></h2>
+    <div class="section-line"></div>
+    <p style="color: rgba(245,241,232,0.6); font-size:0.95rem;">Selección de mariscos frescos, vinos de bodega y tablas combinadas para compartir.</p>
+  </div>
+  <div class="menu-grid">
+    <!-- Mariscos -->
+    <div class="menu-card reveal">
+      <div class="menu-cat-label">🦐 Mariscos Frescos</div>
+      <div class="menu-item">
+        <span class="menu-item-name">Camarones al ajillo</span>
+        <span class="menu-item-price">16€</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-item-name">Pulpo a la gallega</span>
+        <span class="menu-item-price">18€</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-item-name">Navajas a la sal</span>
+        <span class="menu-item-price">20€</span>
+      </div>
+    </div>
+    <!-- Vinos -->
+    <div class="menu-card reveal" style="transition-delay:0.1s">
+      <div class="menu-cat-label">🍷 Vinos de Selección</div>
+      <div class="menu-item">
+        <span class="menu-item-name">Albariño Riojanía</span>
+        <span class="menu-item-price">12€</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-item-name">Tempranillo Reserva</span>
+        <span class="menu-item-price">15€</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-item-name">Verdejo Marqués</span>
+        <span class="menu-item-price">11€</span>
+      </div>
+    </div>
+    <!-- Tablas -->
+    <div class="menu-card reveal" style="transition-delay:0.2s">
+      <div class="menu-cat-label">🧺 Tabla Combinada</div>
+      <div class="menu-item">
+        <span class="menu-item-name">Tabla Mar y Vino</span>
+        <span class="menu-item-price">28€</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-item-name">Bruschettas del Mediterráneo</span>
+        <span class="menu-item-price">14€</span>
+      </div>
+      <div class="menu-item">
+        <span class="menu-item-name">Tabla Ibérica</span>
+        <span class="menu-item-price">24€</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <span class="section-label">Galería</span>
+    <h2 class="section-title">Momentos en<br><em>Vinoteca Vadevi</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photoreference=Ab43m-shPCtivtE6uSI1DjJBf_uFjeKUNgFM8GwB55mxQhlL3fVeQwAChvLf33pZCyFEOdsGHZJkXT92eIOaAPWNaBVCxHDkXW3klT3MHIdog3mXgOHZLvuzniBFTvaz0uvRDVebt4SxjfuCeMoeWRepRYwgcbg8dzgFPUwgL63STcrNyoR8vg9v19UJGakmF0AHmeCjdX2y2Aoe7zfzfu4KJYW0QhwoTk8TLMJcxwwU2ZLYeaHbWAS-1VwcYInD23vgDj3KMfwL1jwyqS-CSK4SpKxwT7BO-8ne1VUrad47CRwvDVwx8R2rKTRsKBhV1SFoxhfYNAPUCs9I150wxYJn0z14J0t19C8B_r8pawvm48F-f4jVvQH7v9mHs1706Ev3QEC9tTZFv2Q2qbQ-HJqR9PCg6rsN7Xg_2pdEgvQNQu-vhg0C&key=AIzaSyBgqLtAje-cCxj_n-oFD1vsiNdRpNUfNuM" alt="Galería 1" loading="lazy">
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.05s">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photoreference=Ab43m-shPCtivtE6uSI1DjJBf_uFjeKUNgFM8GwB55mxQhlL3fVeQwAChvLf33pZCyFEOdsGHZJkXT92eIOaAPWNaBVCxHDkXW3klT3MHIdog3mXgOHZLvuzniBFTvaz0uvRDVebt4SxjfuCeMoeWRepRYwgcbg8dzgFPUwgL63STcrNyoR8vg9v19UJGakmF0AHmeCjdX2y2Aoe7zfzfu4KJYW0QhwoTk8TLMJcxwwU2ZLYeaHbWAS-1VwcYInD23vgDj3KMfwL1jwyqS-CSK4SpKxwT7BO-8ne1VUrad47CRwvDVwx8R2rKTRsKBhV1SFoxhfYNAPUCs9I150wxYJn0z14J0t19C8B_r8pawvm48F-f4jVvQH7v9mHs1706Ev3QEC9tTZFv2Q2qbQ-HJqR9PCg6rsN7Xg_2pdEgvQNQu-vhg0C&key=AIzaSyBgqLtAje-cCxj_n-oFD1vsiNdRpNUfNuM" alt="Galería 2" loading="lazy">
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.1s">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photoreference=Ab43m-shPCtivtE6uSI1DjJBf_uFjeKUNgFM8GwB55mxQhlL3fVeQwAChvLf33pZCyFEOdsGHZJkXT92eIOaAPWNaBVCxHDkXW3klT3MHIdog3mXgOHZLvuzniBFTvaz0uvRDVebt4SxjfuCeMoeWRepRYwgcbg8dzgFPUwgL63STcrNyoR8vg9v19UJGakmF0AHmeCjdX2y2Aoe7zfzfu4KJYW0QhwoTk8TLMJcxwwU2ZLYeaHbWAS-1VwcYInD23vgDj3KMfwL1jwyqS-CSK4SpKxwT7BO-8ne1VUrad47CRwvDVwx8R2rKTRsKBhV1SFoxhfYNAPUCs9I150wxYJn0z14J0t19C8B_r8pawvm48F-f4jVvQH7v9mHs1706Ev3QEC9tTZFv2Q2qbQ-HJqR9PCg6rsN7Xg_2pdEgvQNQu-vhg0C&key=AIzaSyBgqLtAje-cCxj_n-oFD1vsiNdRpNUfNuM" alt="Galería 3" loading="lazy">
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.15s">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photoreference=Ab43m-shPCtivtE6uSI1DjJBf_uFjeKUNgFM8GwB55mxQhlL3fVeQwAChvLf33pZCyFEOdsGHZJkXT92eIOaAPWNaBVCxHDkXW3klT3MHIdog3mXgOHZLvuzniBFTvaz0uvRDVebt4SxjfuCeMoeWRepRYwgcbg8dzgFPUwgL63STcrNyoR8vg9v19UJGakmF0AHmeCjdX2y2Aoe7zfzfu4KJYW0QhwoTk8TLMJcxwwU2ZLYeaHbWAS-1VwcYInD23vgDj3KMfwL1jwyqS-CSK4SpKxwT7BO-8ne1VUrad47CRwvDVwx8R2rKTRsKBhV1SFoxhfYNAPUCs9I150wxYJn0z14J0t19C8B_r8pawvm48F-f4jVvQH7v9mHs1706Ev3QEC9tTZFv2Q2qbQ-HJqR9PCg6rsN7Xg_2pdEgvQNQu-vhg0C&key=AIzaSyBgqLtAje-cCxj_n-oFD1vsiNdRpNUfNuM" alt="Galería 4" loading="lazy">
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.2s">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photoreference=Ab43m-shPCtivtE6uSI1DjJBf_uFjeKUNgFM8GwB55mxQhlL3fVeQwAChvLf33pZCyFEOdsGHZJkXT92eIOaAPWNaBVCxHDkXW3klT3MHIdog3mXgOHZLvuzniBFTvaz0uvRDVebt4SxjfuCeMoeWRepRYwgcbg8dzgFPUwgL63STcrNyoR8vg9v19UJGakmF0AHmeCjdX2y2Aoe7zfzfu4KJYW0QhwoTk8TLMJcxwwU2ZLYeaHbWAS-1VwcYInD23vgDj3KMfwL1jwyqS-CSK4SpKxwT7BO-8ne1VUrad47CRwvDVwx8R2rKTRsKBhV1SFoxhfYNAPUCs9I150wxYJn0z14J0t19C8B_r8pawvm48F-f4jVvQH7v9mHs1706Ev3QEC9tTZFv2Q2qbQ-HJqR9PCg6rsN7Xg_2pdEgvQNQu-vhg0C&key=AIzaSyBgqLtAje-cCxj_n-oFD1vsiNdRpNUfNuM" alt="Galería 5" loading="lazy">
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+    <div class="gallery-item reveal" style="transition-delay:0.25s">
+      <img src="https://maps.googleapis.com/maps/api/place/photo?maxwidth=1200&photoreference=Ab43m-shPCtivtE6uSI1DjJBf_uFjeKUNgFM8GwB55mxQhlL3fVeQwAChvLf33pZCyFEOdsGHZJkXT92eIOaAPWNaBVCxHDkXW3klT3MHIdog3mXgOHZLvuzniBFTvaz0uvRDVebt4SxjfuCeMoeWRepRYwgcbg8dzgFPUwgL63STcrNyoR8vg9v19UJGakmF0AHmeCjdX2y2Aoe7zfzfu4KJYW0QhwoTk8TLMJcxwwU2ZLYeaHbWAS-1VwcYInD23vgDj3KMfwL1jwyqS-CSK4SpKxwT7BO-8ne1VUrad47CRwvDVwx8R2rKTRsKBhV1SFoxhfYNAPUCs9I150wxYJn0z14J0t19C8B_r8pawvm48F-f4jVvQH7v9mHs1706Ev3QEC9tTZFv2Q2qbQ-HJqR9PCg6rsN7Xg_2pdEgvQNQu-vhg0C&key=AIzaSyBgqLtAje-cCxj_n-oFD1vsiNdRpNUfNuM" alt="Galería 6" loading="lazy">
+      <div class="gallery-overlay"><span>🔍</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <span class="section-label">Opiniones</span>
+    <h2 class="section-title">Lo que dicen<br><em>nuestros clientes</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Lugar acogedor con buena selección de vinos y ambiente agradable</p>
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-author">María G.</div>
+      <div class="testimonial-source">Google Reviews</div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.1s">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Ambiente tranquilo perfecto para disfrutar de una buena copa</p>
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-author">Carlos L.</div>
+      <div class="testimonial-source">Google Reviews</div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.2s">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Excelente atención y propuestas interesantes en su carta</p>
+      <div class="testimonial-stars">★★★★★</div>
+      <div class="testimonial-author">Laura S.</div>
+      <div class="testimonial-source">Google Reviews</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div>
+      <span class="section-label reveal">Contacto</span>
+      <h2 class="section-title reveal">Visítanos en<br><em>Pollença</em></h2>
+      <div class="section-line reveal"></div>
+
+      <div class="contact-info-block reveal">
+        <h3><span>📍</span> Dirección</h3>
+        <div class="info-line">
+          <span class="icon">📌</span>
+          <span>Carrer Major, 07460 Pollença, Illes Balears, España</span>
+        </div>
+      </div>
+
+      <div class="contact-info-block reveal">
+        <h3><span>🕐</span> Horarios</h3>
+        <div class="hours-grid">
+          <div class="hour-row">
+            <span class="hour-day">Horario de apertura</span>
+            <span class="hour-time">Consultar horarios</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-cta-btns reveal">
+        <a href="https://wa.me/34" target="_blank" rel="noopener" class="cta-btn-full cta-wa">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Contactar por WhatsApp
+        </a>
+        <a href="https://maps.google.com/?q=Carrer+Major+07460+Pollença+Illes+Balears" target="_blank" rel="noopener" class="cta-btn-full cta-maps">
+          <span>🗺️</span> Cómo llegar
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal-right">
+      <div class="contact-map">
+        <iframe
+          src="https://maps.google.com/maps?q=Carrer+Major,+07460+Pollen%C3%A7a,+Illes+Balears,+Espa%C3%B1a&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          frameborder="0"
+          scrolling="no"
+          marginheight="0"
+          marginwidth="0"
+          title="Mapa Vinoteca Vadevi"
+          loading="lazy"
+          allowfullscreen>
